@@ -104,7 +104,7 @@ export function TransactionsPage() {
     const count = selectedIds.size;
     setIsBulkDeleting(true);
     for (const id of Array.from(selectedIds)) {
-      await deleteTransaction(id, true); // silent = true, suppress individual toasts
+      await deleteTransaction(id);
     }
     setSelectedIds(new Set());
     setIsBulkDeleting(false);
