@@ -1,6 +1,7 @@
 {
   "buildCommand": "npm install && npm run build",
   "outputDirectory": "dist",
+  "rootDirectory": "Bando/app",
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }
   ]
