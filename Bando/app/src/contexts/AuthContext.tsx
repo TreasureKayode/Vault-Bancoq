@@ -29,6 +29,8 @@ interface AuthContextType {
   // Actions
   login: (credentials: LoginCredentials) => Promise<{ error: Error | null }>;
   register: (credentials: RegisterCredentials) => Promise<{ error: Error | null }>;
+  verifySignupCode: (email: string, code: string) => Promise<{ error: Error | null }>;
+  resendSignupCode: (email: string) => Promise<{ error: Error | null }>;
   logout: () => Promise<void>;
   resetPassword: (email: string) => Promise<{ error: Error | null }>;
   updateProfile: (updates: Partial<UserProfile>) => Promise<{ error: Error | null }>;
@@ -191,6 +193,31 @@ export function AuthProvider({ children }: AuthProviderProps) {
   }, []);
 
   /**
+   * Verify the sign-up code emailed to the user.
+   * On success Supabase creates a session, so the user is logged in.
+   */
+  const verifySignupCode = useCallback(async (email: string, code: string) => {
+    try {
+      const { error } = await supabase.auth.verifyOtp({ email, token: code, type: 'signup' });
+      return { error };
+    } catch (error) {
+      return { error: error as Error };
+    }
+  }, []);
+
+  /**
+   * Send a fresh sign-up verification code
+   */
+  const resendSignupCode = useCallback(async (email: string) => {
+    try {
+      const { error } = await supabase.auth.resend({ type: 'signup', email });
+      return { error };
+    } catch (error) {
+      return { error: error as Error };
+    }
+  }, []);
+
+  /**
    * Logout the current user
    */
   const logout = useCallback(async () => {
@@ -267,6 +294,8 @@ export function AuthProvider({ children }: AuthProviderProps) {
     isAuthenticated,
     login,
     register,
+    verifySignupCode,
+    resendSignupCode,
     logout,
     resetPassword,
     updateProfile,

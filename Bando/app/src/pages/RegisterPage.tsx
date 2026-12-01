@@ -101,8 +101,8 @@ export function RegisterPage() {
         return;
       }
 
-      showSuccess('Account created successfully! Please check your email to verify your account.');
-      navigate('/login');
+      showSuccess('Almost done! Enter the code we emailed you to finish creating your account.');
+      navigate(`/verify-email?email=${encodeURIComponent(email.trim())}`);
     } catch (err) {
       showError('An unexpected error occurred. Please try again.');
     } finally {

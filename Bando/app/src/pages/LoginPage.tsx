@@ -75,6 +75,13 @@ export function LoginPage() {
       const { error } = await login({ email, password });
 
       if (error) {
+        // Account exists but email isn't verified yet: send a code and go to the verify page
+        const code = (error as { code?: string }).code;
+        if (code === 'email_not_confirmed' || /not confirmed/i.test(error.message)) {
+          showError('Please verify your email first. We\'re sending you a new code.');
+          navigate(`/verify-email?email=${encodeURIComponent(email.trim())}&resend=1`);
+          return;
+        }
         showError(error.message || 'Invalid email or password');
         return;
       }
