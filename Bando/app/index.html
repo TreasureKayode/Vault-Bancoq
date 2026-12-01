@@ -5,10 +5,89 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>Vault Banco</title>
+
+    <!-- SEO -->
+    <meta name="description" content="Track income and expenses, set budgets, and see exactly where your money goes, all in one secure dashboard." />
+    <meta name="theme-color" content="#10B981" />
+    <link rel="canonical" href="https://vault-bancoq-qgod-virid.vercel.app/" />
+
+    <!-- Open Graph (WhatsApp, Facebook, LinkedIn, Slack) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Vault Banco" />
+    <meta property="og:title" content="Vault Banco | Personal Finance Tracker" />
+    <meta property="og:description" content="Track income and expenses, set budgets, and see exactly where your money goes, all in one secure dashboard." />
+    <meta property="og:url" content="https://vault-bancoq-qgod-virid.vercel.app/" />
+    <meta property="og:image" content="https://vault-bancoq-qgod-virid.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Vault Banco: track income, expenses and budgets in one secure dashboard" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Vault Banco | Personal Finance Tracker" />
+    <meta name="twitter:description" content="Track income and expenses, set budgets, and see exactly where your money goes, all in one secure dashboard." />
+    <meta name="twitter:image" content="https://vault-bancoq-qgod-virid.vercel.app/og-image.png" />
+
+    <!-- Apply the saved theme before first paint (same logic as ThemeContext) so the splash matches -->
+    <script>
+      try {
+        var t = localStorage.getItem('pfms-theme-preference');
+        if (t === 'dark' || (t !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    </script>
+
+    <!-- Splash screen styles: inline so they apply before any CSS/JS downloads.
+         Also used by src/components/SplashScreen.tsx for a seamless handoff. -->
+    <style>
+      .vb-splash {
+        position: fixed; inset: 0; z-index: 9999;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
+        background: #f9fafb; color: #111827;
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+      .dark .vb-splash { background: #030712; color: #f9fafb; }
+      .vb-splash-badge {
+        width: 64px; height: 64px; border-radius: 16px; background: #10B981;
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 10px 30px -8px rgba(16, 185, 129, 0.55);
+        animation: vb-pulse 1.6s ease-in-out infinite;
+      }
+      .vb-splash-badge svg { width: 36px; height: 36px; }
+      .vb-splash-name { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; margin: 0; }
+      .vb-splash-bar {
+        position: relative; width: 120px; height: 3px; border-radius: 999px; overflow: hidden;
+        background: rgba(16, 185, 129, 0.18);
+      }
+      .vb-splash-bar::after {
+        content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 40%;
+        border-radius: 999px; background: #10B981;
+        animation: vb-slide 1.2s ease-in-out infinite;
+      }
+      @keyframes vb-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+      @keyframes vb-slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+      @media (prefers-reduced-motion: reduce) {
+        .vb-splash-badge, .vb-splash-bar::after { animation: none; }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Shown until React mounts and replaces #root's contents -->
+      <div class="vb-splash" role="status" aria-label="Loading Vault Banco">
+        <div class="vb-splash-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+            <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+          </svg>
+        </div>
+        <p class="vb-splash-name">Vault Banco</p>
+        <div class="vb-splash-bar"></div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -15,7 +15,7 @@
 import React from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
-import { Spinner } from '../ui/spinner';
+import { SplashScreen } from '../SplashScreen';
 
 // ============================================
 // PROPS INTERFACE
@@ -33,16 +33,9 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
   const { isAuthenticated, loading } = useAuth();
   const location = useLocation();
 
-  // Show loading spinner while checking authentication
+  // Show splash screen while checking authentication
   if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-950">
-        <div className="text-center">
-          <Spinner className="w-10 h-10 mx-auto mb-4" />
-          <p className="text-gray-600 dark:text-gray-400">Loading...</p>
-        </div>
-      </div>
-    );
+    return <SplashScreen />;
   }
 
   // If not authenticated, redirect to login with return URL

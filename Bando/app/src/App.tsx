@@ -19,7 +19,7 @@ import {
   Route, 
   Navigate 
 } from 'react-router-dom';
-import { Spinner } from './components/ui/spinner';
+import { SplashScreen } from './components/SplashScreen';
 
 // Context Providers
 import { AuthProvider, useAuth } from './contexts/AuthContext';
@@ -151,14 +151,7 @@ function RootRedirect() {
   const { isAuthenticated, loading } = useAuth();
 
   if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-950">
-        <div className="text-center">
-          <Spinner className="w-10 h-10 mx-auto mb-4" />
-          <p className="text-gray-600 dark:text-gray-400">Loading...</p>
-        </div>
-      </div>
-    );
+    return <SplashScreen />;
   }
 
   return <Navigate to={isAuthenticated ? '/dashboard' : '/login'} replace />;
